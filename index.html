@@ -1,14 +1,240 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<title>Kelly</title>
-</head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelly的个人介绍</title>
+    <style>
+        /* 全局样式重置与基础设置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
 
+        /* 页面背景与布局 */
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eaf8f1 0%, #d9f0e6 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 背景装饰元素 - 增加层次感 */
+        body::before,
+        body::after {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(84, 199, 147, 0.08);
+            z-index: 0;
+        }
+
+        body::before {
+            top: -100px;
+            right: -100px;
+        }
+
+        body::after {
+            bottom: -100px;
+            left: -100px;
+        }
+
+        /* 背景装饰图片 - 低透明度不干扰主体 */
+        .bg-decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.05;
+            background: url('https://picsum.photos/id/106/1200/800') no-repeat center center;
+            background-size: cover;
+            filter: blur(2px);
+        }
+
+        /* 核心卡片 - 玻璃拟态+高级阴影 */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            width: 100%;
+            max-width: 650px;
+            padding: 4rem 3rem;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 12px 40px rgba(70, 180, 135, 0.12);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 头像/装饰图容器 */
+        .avatar {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 15px rgba(84, 199, 147, 0.15);
+        }
+
+        /* 头像图片样式 */
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 卡片顶部装饰 */
+        .card__header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        /* 标题样式 - 高级排版 */
+        .card__title {
+            color: #2d8660;
+            font-size: 2.5em;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.8rem;
+            /* 文字渐变效果 */
+            background: linear-gradient(90deg, #2d8660, #54c793);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* 副标题/学校信息 */
+        .card__subtitle {
+            color: #667f72;
+            font-size: 1.1em;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        /* 兴趣爱好区域 */
+        .hobbies {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            list-style: none;
+        }
+
+        /* 单个兴趣项 - 高级卡片样式 */
+        .hobbies__item {
+            background: linear-gradient(145deg, #f5fcf8, #eaf8f1);
+            padding: 1.5rem 1.2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 6px 15px rgba(84, 199, 147, 0.08);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 兴趣项背景小图 - 低透明度装饰 */
+        .hobbies__item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            opacity: 0.08;
+            background-size: cover;
+            background-position: center;
+            border-radius: 0 16px 0 50%;
+        }
+
+        /* 每个兴趣项对应不同的背景图 */
+        .hobbies__item:nth-child(1)::before {
+            background-image: url('https://picsum.photos/id/96/200/200'); /* 画画相关 */
+        }
+        .hobbies__item:nth-child(2)::before {
+            background-image: url('https://picsum.photos/id/1079/200/200'); /* 钢琴相关 */
+        }
+        .hobbies__item:nth-child(3)::before {
+            background-image: url('https://picsum.photos/id/160/200/200'); /* 游戏相关 */
+        }
+
+        /* 兴趣项悬停效果 */
+        .hobbies__item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 20px rgba(84, 199, 147, 0.15);
+            background: linear-gradient(145deg, #eaf8f1, #d9f0e6);
+        }
+
+        /* 兴趣项图标/文字 */
+        .hobbies__icon {
+            font-size: 1.8em;
+            color: #45b887;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .hobbies__text {
+            color: #334b40;
+            font-size: 1.05em;
+            font-weight: 500;
+        }
+
+        /* 响应式适配 - 小屏幕优化 */
+        @media (max-width: 576px) {
+            .card {
+                padding: 3rem 2rem;
+            }
+            .avatar {
+                width: 100px;
+                height: 100px;
+            }
+            .card__title {
+                font-size: 2em;
+            }
+            .hobbies {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <!-- 引入图标库 - 增加视觉元素 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
 <body>
-<h1>interests</h1>
-<p>I like to play video game.</p>
-<p>I like cat.</p>
-<p><a href="html_images.asp">HTML Images</a></p>
+    <!-- 背景装饰图 -->
+    <div class="bg-decoration"></div>
+    
+    <div class="card">
+        <div class="card__header">
+            <!-- 猫咪头像 - 核心修改处 -->
+            <div class="avatar">
+                <img src="https://picsum.photos/id/40/200/200" alt="可爱的猫咪头像">
+            </div>
+            <h1 class="card__title">Kelly</h1>
+            <p class="card__subtitle">来自娃哈哈双语学校<br>热爱生活，享受每一份小美好</p>
+        </div>
+        <ul class="hobbies">
+            <li class="hobbies__item">
+                <i class="fas fa-palette hobbies__icon"></i>
+                <span class="hobbies__text">喜欢画画</span>
+            </li>
+            <li class="hobbies__item">
+                <i class="fas fa-music hobbies__icon"></i>
+                <span class="hobbies__text">喜欢弹钢琴</span>
+            </li>
+            <li class="hobbies__item">
+                <i class="fas fa-gamepad hobbies__icon"></i>
+                <span class="hobbies__text">喜欢玩游戏</span>
+            </li>
+        </ul>
+    </div>
 </body>
 </html>
